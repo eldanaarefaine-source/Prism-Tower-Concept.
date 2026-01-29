@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prism Tower - Proprietary Concept</title>
+    <style>
+        :root {
+            --prism-gradient: linear-gradient(var(--angle), #ff00cc, #3333ff, #00ffcc, #ffcc00);
+            --led-glow: #00ffff;
+        }
+
+        body { 
+            background: #0a0a0a; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            height: 100vh; margin: 0; color: white; font-family: 'Arial', sans-serif;
+        }
+
+        #building-container {
+            width: 300px; height: 500px;
+            position: relative;
+            background: var(--prism-gradient);
+            background-size: 400% 400%;
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: crosshair;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        #led-sign {
+            position: absolute; top: 30px; left: -15px;
+            background: #000; padding: 10px;
+            border: 1px solid var(--led-glow);
+            color: var(--led-glow);
+            font-weight: bold; text-shadow: 0 0 10px var(--led-glow);
+        }
+
+        /* Visible Ownership Tag */
+        #ownership-footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .clear-spot {
+            position: absolute; width: 60px; height: 60px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #ffffff;
+            pointer-events: none;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="building-container" onclick="activateSmartGlass(event)">
+        <div id="led-sign">PRISM TOWER</div>
+        <div id="glass-spot" class="clear-spot"></div>
+    </div>
+
+    <div id="ownership-footer">
+        &copy; 2026 [Your Name] | Proprietary Concept: Responsive Prismatic Infrastructure
+    </div>
+
+    <script>
+        /* OFFICIAL LOG: This script simulates the haptic-responsive 
+          property of the Prism Tower as conceived on Jan 28, 2026.
+        */
+        const building = document.getElementById('building-container');
+        const glass = document.getElementById('glass-spot');
+
+        document.addEventListener('mousemove', (e) => {
+            let angle = (e.clientX / window.innerWidth) * 360;
+            building.style.setProperty('--angle', angle + 'deg');
+            building.style.backgroundPosition = `${e.clientX/10}% ${e.clientY/10}%`;
+        });
+
+        function activateSmartGlass(e) {
+            const rect = building.getBoundingClientRect();
+            glass.style.display = 'block';
+            glass.style.left = (e.clientX - rect.left - 30) + 'px';
+            glass.style.top = (e.clientY - rect.top - 30) + 'px';
+            console.log("Smart Glass Activated at: " + new Date().toISOString());
+        }
+    </script>
+</body>
+</html>
